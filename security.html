@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Security{% endblock %}{% block crumb %}Security{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">PROTECTION CENTER</p><h1>Security Overview</h1><p class="muted">Security controls implemented in this educational prototype.</p></div><span class="secure-pill">✓ PROTECTIONS ENABLED</span></div>
+<div class="content-grid security-grid">
+<section class="panel"><div class="panel-head"><h3>Security Features</h3><span class="pill">APPLICATION</span></div>
+<div class="security-feature"><span>✓</span><div><b>Password Hashing</b><small>Passwords are stored as secure hashes, not plain text.</small></div><em>Active</em></div>
+<div class="security-feature"><span>✓</span><div><b>Authentication & Roles</b><small>Login checks identity; role checks limit actions.</small></div><em>Active</em></div>
+<div class="security-feature"><span>✓</span><div><b>SQL Injection Protection</b><small>Database queries use bound parameters.</small></div><em>Active</em></div>
+<div class="security-feature"><span>✓</span><div><b>XSS Protection</b><small>Jinja automatically escapes displayed user content.</small></div><em>Active</em></div>
+<div class="security-feature"><span>✓</span><div><b>CSRF Protection</b><small>POST forms require a session-bound token.</small></div><em>Active</em></div>
+<div class="security-feature"><span>✓</span><div><b>Session Cookie Settings</b><small>HttpOnly and SameSite are enabled.</small></div><em>Active</em></div>
+<div class="security-note">Classroom prototype: use HTTPS and a strong secret key before any real deployment.</div>
+</section>
+<section class="panel"><div class="panel-head"><h3>Recent Security Activity</h3><span class="pill">LATEST 12</span></div>
+{% if events %}<div class="event-list">{% for event in events %}<div class="event-row"><span class="event-icon">{{ '!' if 'Failed' in event.event or 'blocked' in event.event else '✓' }}</span><div><b>{{ event.event }}</b><small>{{ event.detail }}</small></div><time>{{ event.created_at }}</time></div>{% endfor %}</div>{% else %}<div class="empty"><b>No activity yet</b><p>Security events will appear here.</p></div>{% endif %}
+</section></div>
+<section class="panel roles-panel"><div class="panel-head"><h3>Registered Users & Roles</h3></div>
+<div class="member-list">{% for user in users %}<div class="member-row"><div class="avatar">{{ user.name[0]|upper }}</div><div class="member-info"><b>{{ user.name }}</b><small>{{ user.email }}</small></div><span class="role {{ user.role|lower }}">{{ user.role }}</span></div>{% endfor %}</div>
+</section>
+{% endblock %}

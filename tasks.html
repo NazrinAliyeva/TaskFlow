@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}My Tasks{% endblock %}{% block crumb %}My Tasks{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">WORKSPACE</p><h1>My Tasks</h1><p class="muted">Tasks assigned to you and tasks created by you.</p></div><a class="primary" href="{{ url_for('create_task') }}">＋ Create Task</a></div>
+<section class="panel"><div class="panel-head"><h3>All Tasks <span class="count">{{ tasks|length }}</span></h3></div>
+{% if tasks %}<div class="table-wrap"><table><thead><tr><th>Task</th><th>Assigned To</th><th>Deadline</th><th>Priority</th><th>Status</th><th>Update</th></tr></thead><tbody>
+{% for task in tasks %}<tr><td><b>{{ task.title }}</b><small class="table-sub">{{ task.description or 'No description' }}</small></td><td>{{ task.assignee }}</td><td>{{ task.deadline or '—' }}</td><td><span class="priority {{ task.priority|lower }}">{{ task.priority }}</span></td><td><span class="status {{ task.status|lower|replace(' ','-') }}">{{ task.status }}</span></td><td>
+{% if session.get('role') == 'Admin' or task.assigned_to == session.get('user_id') %}
+<form method="post" action="{{ url_for('update_status', task_id=task.id) }}" class="inline-form"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><select name="status" aria-label="Update status"><option {% if task.status=='To Do' %}selected{% endif %}>To Do</option><option {% if task.status=='In Progress' %}selected{% endif %}>In Progress</option><option {% if task.status=='Completed' %}selected{% endif %}>Completed</option></select><button class="tiny-button">Save</button></form>
+{% else %}<span class="muted">View only</span>{% endif %}
+</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty"><div>▤</div><b>No tasks found</b><p>Create a task or ask a teammate to assign one to you.</p></div>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Team Members{% endblock %}
+{% block crumb %}Team Members{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">PEOPLE</p>
+        <h1>Team Members</h1>
+        <p class="muted">People registered in your TaskFlow workspace.</p>
+    </div>
+    <span class="pill">{{ members|length }} MEMBERS</span>
+</div>
+
+<section class="panel">
+    <div class="panel-head">
+        <h3>Team Directory</h3>
+    </div>
+
+    <div class="member-list">
+        {% for member in members %}
+        <div class="member-row">
+            <div class="avatar">{{ member.name[0]|upper }}</div>
+
+            <div class="member-info">
+                <b>{{ member.name }}</b>
+                <small>{{ member.email }}</small>
+            </div>
+
+            <span class="role {{ member.role|lower }}">
+                {{ member.role }}
+            </span>
+
+            <span class="task-count">
+                {{ member.task_count }} tasks
+            </span>
+
+            <small class="joined">
+                Joined {{ member.created_at }}
+            </small>
+
+            {% if session.get("role") == "Admin" and member.role == "Member" %}
+            <form method="POST"
+      action="{{ url_for('delete_member', user_id=member.id) }}">
+
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+    <button type="submit" class="btn btn-danger">
+        Delete
+    </button>
+</form>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

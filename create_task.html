@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Create Task{% endblock %}{% block crumb %}Create Task{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">WORKSPACE</p><h1>Create New Task</h1><p class="muted">Add a task and assign it to a team member.</p></div></div>
+<div class="panel form-panel"><form method="post" class="form two-col">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<div class="wide"><label>Task Name <em>*</em></label><input name="title" required maxlength="100" placeholder="e.g. Website security review"></div>
+<div class="wide"><label>Description</label><textarea name="description" rows="4" maxlength="1000" placeholder="Describe what needs to be done..."></textarea></div>
+<div><label>Assign To</label><select name="assigned_to" required>{% for member in members %}<option value="{{ member.id }}">{{ member.name }}</option>{% endfor %}</select></div>
+<div><label>Deadline</label><input type="date" name="deadline"></div>
+<div><label>Priority</label><select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+<div class="wide form-actions"><a class="secondary" href="{{ url_for('tasks') }}">Cancel</a><button class="primary">Create Task →</button></div>
+</form></div>
+{% endblock %}

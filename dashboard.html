@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block crumb %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1><p class="muted">Welcome back, {{ session.get('name') }}. Here's your team's progress.</p></div><a class="primary" href="{{ url_for('create_task') }}">＋ Create Task</a></div>
+<div class="stats">
+  <div class="stat-card"><div class="stat-icon purple">▤</div><span>Total Tasks</span><strong>{{ stats.total }}</strong></div>
+  <div class="stat-card"><div class="stat-icon green">✓</div><span>Completed</span><strong>{{ stats.completed }}</strong></div>
+  <div class="stat-card"><div class="stat-icon blue">◷</div><span>In Progress</span><strong>{{ stats.progress }}</strong></div>
+  <div class="stat-card"><div class="stat-icon red">!</div><span>To Do</span><strong>{{ stats.todo }}</strong></div>
+</div>
+<div class="content-grid">
+<section class="panel"><div class="panel-head"><h3>Recent Tasks</h3><a href="{{ url_for('tasks') }}">View all →</a></div>
+{% if tasks %}<div class="task-list">{% for task in tasks %}
+<div class="task-row"><div class="task-symbol">▣</div><div class="task-info"><b>{{ task.title }}</b><small>Assigned to {{ task.assignee }} · {{ task.deadline or 'No deadline' }}</small></div><span class="status {{ task.status|lower|replace(' ','-') }}">{{ task.status }}</span></div>
+{% endfor %}</div>{% else %}<div class="empty"><div>▤</div><b>No tasks yet</b><p>Create your first task to get started.</p></div>{% endif %}
+</section>
+<section class="panel"><div class="panel-head"><h3>Quick Guide</h3><span class="pill">GET STARTED</span></div>
+<div class="guide-item"><span class="guide-number">01</span><div><b>Create a task</b><p>Add a title, deadline and priority.</p></div></div>
+<div class="guide-item"><span class="guide-number">02</span><div><b>Assign a teammate</b><p>Choose who is responsible.</p></div></div>
+<div class="guide-item"><span class="guide-number">03</span><div><b>Track progress</b><p>Update the task status as work moves forward.</p></div></div>
+</section></div>
+{% endblock %}

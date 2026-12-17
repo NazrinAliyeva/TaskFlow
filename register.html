@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}
+{% block auth_content %}
+<div class="auth-tabs"><a href="{{ url_for('login') }}">Login</a><a class="selected" href="{{ url_for('register') }}">Register</a></div>
+<h2>Create account</h2><p class="muted">Join your team workspace.</p>
+<form method="post" class="form">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<label>Full Name</label><input name="name" placeholder="Your name" required maxlength="60">
+<label>Email Address</label><input type="email" name="email" placeholder="name@example.com" required maxlength="120">
+<label>Password</label><input type="password" name="password" placeholder="At least 8 characters" required minlength="8">
+<button class="primary full">Create Account <span>→</span></button>
+</form>
+<p class="hint">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+{% endblock %}
